@@ -1,0 +1,157 @@
+/* Phone:
+   Toyota Hilux                    [● Overdue]
+   1237 AB                         2 days late
+   Mohamed Ould Ahmed
+   22 30 40 50                     2,800 MRU / day
+   From 900px: one table row; the columns line up with .rent-head (see RentalsPage.css). */
+.rent-row {
+  border-top: 1px solid var(--line);
+}
+
+.rent-row:first-child {
+  border-top: 0;
+}
+
+.rent-row__link {
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'car state'
+    'who money';
+  gap: 6px 12px;
+  align-items: start;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 0.12s;
+}
+
+.rent-row__link:hover {
+  background: var(--surface-2);
+}
+
+.rent-row__link:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px var(--accent-ring);
+}
+
+.rent-row__car {
+  grid-area: car;
+  min-width: 0;
+  display: grid;
+}
+
+.rent-row__car strong {
+  font-weight: 700;
+}
+
+.rent-row__who {
+  grid-area: who;
+  min-width: 0;
+  display: grid;
+  font-size: 0.9rem;
+}
+
+.rent-row__who strong {
+  font-weight: 600;
+}
+
+.rent-row__car span,
+.rent-row__who span {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.rent-row__state {
+  grid-area: state;
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  text-align: end;
+}
+
+.rent-row__state span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* The one red line of the list: a car that is late */
+.rent-row__state span.is-late {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.rent-row__start {
+  display: none;
+}
+
+.rent-row__money {
+  grid-area: money;
+  display: grid;
+  justify-items: end;
+  font-size: 1.05rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: end;
+}
+
+.rent-row__money small {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.rent-row__money span {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.rent-row__money.is-wait {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.rent-row__go {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .rent-row__link {
+    grid-template-columns: var(--rent-cols);
+    grid-template-areas: 'car who state start money go';
+    align-items: center;
+    gap: 16px;
+  }
+
+  .rent-row__who {
+    font-size: 1rem;
+  }
+
+  .rent-row__state {
+    justify-items: start;
+    text-align: start;
+  }
+
+  .rent-row__start {
+    grid-area: start;
+    display: block;
+    color: var(--ink-2);
+    font-size: 0.9rem;
+  }
+
+  .rent-row__go {
+    grid-area: go;
+    display: block;
+    color: var(--muted);
+  }
+
+  .rent-row__link:hover .rent-row__go {
+    color: var(--ink);
+  }
+}
+
+/* the amount and its unit stay on one line; the small note goes under them */
+.rent-row__money b {
+  font-weight: 700;
+}

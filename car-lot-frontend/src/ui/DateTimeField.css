@@ -1,0 +1,16 @@
+/* The day takes the room it needs; the time is a small fixed box on its right */
+.datetime {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px;
+  gap: 10px;
+  align-items: start;
+}
+
+/* The time box repeats its own label for screen readers only: the visible label is the field's */
+.datetime .timepicker {
+  justify-content: center;
+}
+
+.datetime > .field > .field__label {
+  display: none;
+}

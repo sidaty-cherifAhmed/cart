@@ -1,0 +1,64 @@
+.cust-sales {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.cust-sales__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cust-sales__list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.cust-sales__list a {
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.cust-sales__list a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cust-sales__list svg {
+  flex: none;
+  color: var(--muted);
+}
+
+.cust-sales__car {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+
+.cust-sales__car strong {
+  font-weight: 700;
+}
+
+.cust-sales__car small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.cust-sales__off {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.cust-sales__skeleton {
+  height: 64px;
+}
+
+.cust-sales__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

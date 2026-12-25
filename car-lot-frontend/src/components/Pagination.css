@@ -1,0 +1,21 @@
+.pager {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.pager strong {
+  color: var(--ink);
+}
+
+.pager__buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink-2);
+  font-weight: 600;
+}

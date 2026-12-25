@@ -1,0 +1,84 @@
+/* [↙] Deposit                          +300,000 MRU
+       Bankily · 55123
+       12 Nov 2026, 14:05 · by Ahmed */
+.pay-row {
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  border-top: 1px solid var(--line);
+}
+
+.pay-row:first-child {
+  border-top: 0;
+}
+
+.pay-row__icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--accent-soft);
+  border-radius: 12px;
+}
+
+/* A refund: money going back out */
+.pay-row__icon.is-out {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.pay-row__main {
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+
+.pay-row__main strong {
+  font-weight: 700;
+}
+
+.pay-row__main > span {
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.pay-row__notes {
+  color: var(--muted) !important;
+  font-style: italic;
+}
+
+.pay-row__main small {
+  margin-top: 2px;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.pay-row__main small a {
+  color: var(--ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.pay-row__amount {
+  font-size: 1.05rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: end;
+}
+
+.pay-row__amount.is-out {
+  color: var(--danger);
+}
+
+.pay-row__amount small {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}

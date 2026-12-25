@@ -1,0 +1,233 @@
+/* Mobile first: base rules are for phones, @media (min-width) adds the desktop layout.
+   Phone: car photo on top, the form is a white sheet rising from the bottom.
+   Desktop: the photo fills the screen and the form is a card on the right. */
+
+.login {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #101114 url('/images/login-bg.jpg') 62% center / cover no-repeat;
+}
+
+/* Dark fade so the logo and the sheet edge stay readable over the photo */
+.login::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(16, 17, 20, 0.55), transparent 35%, rgba(16, 17, 20, 0.35));
+  pointer-events: none;
+}
+
+.login__brand {
+  position: relative; /* sits above the fade */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 20px;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.login__dot {
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+/* ---- The form sheet ---- */
+.sheet {
+  position: relative;
+  margin-top: 38dvh; /* leaves the top of the photo visible on phones */
+  padding: 28px 20px max(28px, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 18px;
+  background: var(--surface);
+  border-radius: 28px 28px 0 0;
+  animation: slide-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sheet__title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sheet__hint {
+  margin: -12px 0 4px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---- Inputs ---- */
+.lf {
+  display: grid;
+  gap: 8px;
+}
+
+.lf__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.lf input {
+  width: 100%;
+  min-height: 54px; /* comfortable touch target */
+  padding: 0 16px;
+  color: var(--text);
+  font-size: 1rem; /* 16px stops iOS from zooming on focus */
+  background: var(--field);
+  border: 2px solid transparent;
+  border-radius: 14px;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.lf input::placeholder {
+  color: #a3a7b1;
+}
+
+.lf input:focus {
+  background: var(--surface);
+  border-color: var(--text);
+}
+
+.lf__row {
+  position: relative;
+}
+
+.lf__row input {
+  padding-inline-end: 72px;
+}
+
+.lf__toggle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: auto 0;
+  padding: 0 18px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.lf__toggle:hover {
+  color: var(--text);
+}
+
+/* ---- Error message ---- */
+.sheet__error {
+  margin: 0;
+  padding: 12px 14px;
+  color: var(--danger);
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: #fdecea;
+  border-radius: 12px;
+}
+
+/* ---- Button ---- */
+.submit {
+  min-height: 54px;
+  margin-top: 6px;
+  color: var(--on-accent);
+  font-size: 1rem;
+  font-weight: 700;
+  background: var(--accent);
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.submit:hover {
+  background: var(--accent-hover);
+}
+
+.submit:active {
+  transform: scale(0.98);
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.submit:focus-visible,
+.lf__toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    animation: none;
+  }
+}
+
+/* ---- Tablet: sheet becomes a centered card ---- */
+@media (min-width: 600px) {
+  .login {
+    justify-content: center;
+    align-items: center;
+    background-position: center;
+  }
+
+  .login__brand {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+    padding: 32px 40px;
+  }
+
+  .sheet {
+    width: min(440px, calc(100% - 48px));
+    margin: 0;
+    padding: 36px 32px;
+    border-radius: 24px;
+  }
+}
+
+/* ---- Desktop: card on the right, the car stays visible on the left ---- */
+@media (min-width: 900px) {
+  .login {
+    align-items: center;
+    justify-content: flex-end;
+    padding-inline-end: 8vw;
+    flex-direction: row;
+  }
+
+  .login::before {
+    background: linear-gradient(to right, rgba(16, 17, 20, 0.15), rgba(16, 17, 20, 0.5));
+  }
+}
+
+/* The language switch floats in the top corner, on the photo */
+.login__lang {
+  position: absolute;
+  top: 20px;
+  inset-inline-end: 16px;
+  z-index: 1;
+  color: #fff;
+}
+
+@media (min-width: 900px) {
+  .login__lang {
+    top: 28px;
+    inset-inline-end: 40px;
+  }
+}

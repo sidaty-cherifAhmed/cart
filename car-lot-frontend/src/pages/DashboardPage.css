@@ -1,0 +1,106 @@
+/* Top right of the page: when the numbers were loaded, the refresh button, and "Add car" */
+.dash-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.dash-updated {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* The refresh icon turns while fresh numbers are on their way */
+.is-spinning {
+  animation: dash-spin 0.9s linear infinite;
+}
+
+@keyframes dash-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* While a refresh is running, the old numbers stay and fade a little: no skeleton, no jump */
+.dash {
+  transition: opacity 0.2s;
+}
+
+.dash.is-refreshing {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-spinning {
+    animation: none;
+  }
+
+  .dash {
+    transition: none;
+  }
+}
+
+/* The dashboard grid: 1 column on a phone, 3 columns on a big screen.
+   The cells are listed in the order they should appear on a phone; on a big screen each has its own place. */
+.dash-grid {
+  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+/* Every cell is as tall as its row, and its card fills the cell */
+.dash-grid > div > .card {
+  height: 100%;
+}
+
+.chart-skeleton {
+  height: 340px;
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 1100px) {
+  .dash-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Each cell has its own place: the charts take 2 columns, the side cells take the third */
+  .dash-trends {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+  }
+
+  .dash-attn {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .dash-daily {
+    grid-column: 1 / span 2;
+    grid-row: 2;
+  }
+
+  /* The tall stock card stands on the right, next to the daily chart and the two small charts under it */
+  .dash-status {
+    grid-column: 3;
+    grid-row: 2 / span 2;
+  }
+
+  .dash-expenses {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .dash-sales {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+/* Plain cards on the dashboard: thin border, small corners, no shadow */
+.tiles .card,
+.dash-grid .card {
+  border-radius: 8px;
+  box-shadow: none;
+}

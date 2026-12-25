@@ -1,0 +1,55 @@
+/* Mobile first: 1 column, 2 from 700px, 3 from 1000px, 4 from 1500px */
+.cars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 700px) {
+  .cars-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .cars-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1500px) {
+  .cars-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Old results while the new ones load */
+.cars-stale {
+  opacity: 0.5;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+/* Loading placeholder shaped like a card */
+.cars-skeleton {
+  padding: 0;
+  overflow: hidden;
+}
+
+.cars-skeleton .skeleton:nth-child(1) {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+
+.cars-skeleton .skeleton:nth-child(2) {
+  height: 22px;
+  width: 60%;
+  margin: 18px 18px 0;
+}
+
+.cars-skeleton .skeleton:nth-child(3) {
+  height: 16px;
+  width: 40%;
+  margin: 12px 18px 22px;
+}

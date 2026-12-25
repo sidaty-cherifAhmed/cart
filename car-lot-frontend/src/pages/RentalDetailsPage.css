@@ -1,0 +1,340 @@
+/* Mobile first: head, the money block, then payments and details stacked. From 900px they sit side by side. */
+.rd-head {
+  margin-bottom: 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.rd-head h1 {
+  margin-top: 10px;
+  font-size: 1.9rem;
+  font-weight: 700;
+  font-stretch: 110%;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+/* "Sale #12" sits above the car, small and spaced out (same idea as the brand on the car page) */
+.rd-head h1 small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-stretch: 100%;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rd-head p {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.rd-head p a {
+  color: var(--ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 900px) {
+  .rd-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+}
+
+/* ---- The money: one dark, flat block, like the total on the expenses page ---- */
+.rd-top {
+  margin-bottom: 16px;
+  padding: 18px 20px;
+  display: grid;
+  gap: 14px;
+  color: #fff;
+  background: var(--ink);
+  border-radius: var(--radius-lg);
+}
+
+.rd-top.is-cancelled {
+  background: #3a3a40;
+}
+
+.rd-top__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px 24px;
+}
+
+.rd-top__label {
+  color: #a0a0a6;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rd-top__value {
+  margin-top: 2px;
+  font-size: 2rem;
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.rd-top__value span {
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.rd-top__late {
+  color: #a0a0a6;
+  font-size: 0.875rem;
+}
+
+.rd-top__late.is-late {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.rd-top__stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.rd-top__stats div {
+  min-width: 0;
+}
+
+.rd-top__stats dt {
+  color: #a0a0a6;
+  font-size: 0.75rem;
+}
+
+.rd-top__stats dd {
+  margin: 2px 0 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 900px) {
+  .rd-top {
+    padding: 22px 24px;
+  }
+
+  .rd-top__value {
+    font-size: 2.4rem;
+  }
+
+  .rd-top__stats dd {
+    font-size: 1.05rem;
+  }
+}
+
+/* ---- Payments and details ---- */
+.rd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .rd-grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}
+
+.rd-payments {
+  overflow: hidden;
+}
+
+.rd-payments__head {
+  padding: 16px 16px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.rd-payments__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rd-payments__none {
+  padding: 28px 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.rd-info {
+  padding: 20px;
+}
+
+.rd-info dl {
+  margin: 12px 0 0;
+}
+
+.rd-info dl > div {
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.rd-info dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.rd-info dt svg {
+  color: var(--muted);
+}
+
+.rd-info dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.rd-info dd a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.rd-info dd a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rd-info dd small {
+  margin-inline-start: 8px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.rd-notes {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.rd-notes h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.rd-notes p {
+  margin-top: 6px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* ---- Loading placeholder ---- */
+.rd-skeleton {
+  height: 220px;
+}
+
+.rd-skeleton--head {
+  height: 90px;
+  margin-bottom: 20px;
+}
+
+.rd-skeleton--money {
+  height: 150px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-lg);
+}
+
+.rd-grid .rd-skeleton {
+  border-radius: var(--radius-lg);
+}
+
+/* ---- Rental-only parts ---- */
+
+/* The one red-ish note of the page: how late the car is (accent on the dark block) */
+.rd-top__late {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* A date and time as the big value is shorter than a sum of money */
+.rd-top__value--date {
+  font-size: 1.5rem;
+  font-stretch: 105%;
+}
+
+@media (min-width: 900px) {
+  .rd-top__value--date {
+    font-size: 1.9rem;
+  }
+}
+
+/* How the total was made: a small receipt under the details */
+.rd-sum {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.rd-sum h3 {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.rd-sum dl {
+  margin: 8px 0 0;
+}
+
+.rd-sum dl > div {
+  padding: 6px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border: 0;
+  color: var(--ink-2);
+}
+
+.rd-sum dt {
+  font-size: 0.9rem;
+}
+
+.rd-sum dd {
+  font-weight: 600;
+}
+
+.rd-sum .rd-sum__total {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.rd-sum .rd-sum__total dd {
+  font-weight: 800;
+}
+
+.rd-info .rd-notes,
+.rd-info .rd-sum {
+  margin-top: 14px;
+}

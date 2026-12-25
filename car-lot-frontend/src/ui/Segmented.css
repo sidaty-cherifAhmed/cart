@@ -1,0 +1,93 @@
+.seg__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.seg__item:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--accent-ring);
+}
+
+/* ---- pills: one connected control, the chosen one is raised ---- */
+.seg--pills {
+  padding: 4px;
+  display: inline-flex;
+  gap: 2px;
+  background: #e8e8e8;
+  border-radius: 12px;
+}
+
+.seg--pills .seg__item {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 9px;
+}
+
+.seg--pills .seg__item[aria-checked='true'] {
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(14, 14, 16, 0.14);
+}
+
+.seg--pills .seg__item:hover:not([aria-checked='true']) {
+  color: var(--ink);
+}
+
+/* ---- chips: separate pills in a row you can swipe ---- */
+.seg--chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* bleed to the screen edge so swiping feels natural on phones */
+  margin-inline: -16px;
+  padding-inline: 16px;
+}
+
+.seg--chips::-webkit-scrollbar {
+  display: none;
+}
+
+.seg--chips .seg__item {
+  flex: none;
+  min-height: 38px;
+  padding: 0 16px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.seg--chips .seg__item:hover:not([aria-checked='true']) {
+  background: var(--surface-2);
+}
+
+.seg--chips .seg__item[aria-checked='true'] {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+@media (min-width: 700px) {
+  .seg--chips {
+    margin-inline: 0;
+    padding-inline: 0;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seg__item {
+    transition: none;
+  }
+}

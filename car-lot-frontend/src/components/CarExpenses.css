@@ -1,0 +1,46 @@
+.car-exp {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.car-exp__total {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.car-exp__total span {
+  display: inline;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.car-exp__total small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-stretch: 100%;
+  letter-spacing: 0;
+}
+
+.car-exp__off {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.car-exp__skeleton {
+  height: 52px;
+}
+
+.car-exp__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

@@ -1,0 +1,17 @@
+/* Only what is specific to the car form. The layout (cards, grid, bottom bar) is shared: see .form in ui/ui.css */
+
+/* The Sale / Rent / Both switch: full width on phones, natural width on larger screens */
+.form-card .seg--pills .seg__item {
+  flex: 1;
+}
+
+@media (min-width: 700px) {
+  .form-card .seg--pills {
+    justify-self: start;
+  }
+
+  .form-card .seg--pills .seg__item {
+    flex: none;
+    min-width: 88px;
+  }
+}

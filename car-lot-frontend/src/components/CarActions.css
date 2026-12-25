@@ -1,0 +1,21 @@
+/* Phone: the three buttons share the row. Larger screens: natural width, aligned to the right. */
+.car-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.car-actions__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.car-actions__row .btn {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 700px) {
+  .car-actions__row .btn {
+    flex: none;
+  }
+}

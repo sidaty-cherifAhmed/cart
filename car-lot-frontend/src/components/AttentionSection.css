@@ -1,0 +1,131 @@
+/* "Needs action today": one card, four rows. Quiet when all is well, and the eye goes to the red icons. */
+.attn {
+  padding: 16px;
+  height: 100%; /* fills its cell of the dashboard grid, so it is as tall as the chart beside it */
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-width: 0;
+}
+
+.attn__head {
+  margin-bottom: 4px;
+}
+
+.attn__head h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.attn__summary {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.attn__summary--alert {
+  color: var(--danger);
+}
+
+.attn__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+
+.attn__row {
+  margin: 0 -8px; /* the hover wash reaches a little beyond the text, like a button */
+  padding: 12px 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+  border-top: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.attn__list li:first-child .attn__row {
+  border-top: 0;
+}
+
+.attn__chip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.attn__text {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 1px;
+}
+
+.attn__label {
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.attn__line {
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.attn__count {
+  flex: none;
+  color: var(--muted);
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: proportional-nums;
+}
+
+/* A row that needs action */
+.attn__row--alert {
+  transition: background-color 0.15s;
+}
+
+.attn__row--alert:hover {
+  background: var(--surface-2);
+}
+
+.attn__row--alert:focus-visible {
+  outline: 3px solid var(--accent-ring);
+  outline-offset: -2px;
+}
+
+.attn__row--alert .attn__chip {
+  color: var(--danger);
+}
+
+.attn__row--alert .attn__count {
+  color: var(--ink);
+}
+
+.attn__go {
+  flex: none;
+  color: var(--muted);
+}
+
+.attn__skeleton {
+  height: 52px;
+  margin: 6px 0;
+  border-radius: 10px;
+}
+
+@media (min-width: 700px) {
+  .attn {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attn__row--alert {
+    transition: none;
+  }
+}

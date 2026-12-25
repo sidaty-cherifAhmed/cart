@@ -1,0 +1,110 @@
+/* Global design tokens + a small reset.
+   Look: pure neutral greys, near-black ink, and ONE accent (signal yellow). No gradients. */
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/noto-sans-arabic/index.css';
+
+:root {
+  /* Surfaces */
+  --bg: #f2f2f2;
+  --surface: #ffffff;
+  --surface-2: #f8f8f8;
+  --line: #e3e3e3;
+  --line-strong: #d2d2d2;
+
+  /* Text */
+  --ink: #0e0e10;
+  --ink-2: #44444a;
+  --muted: #787880;
+
+  /* The single accent. Always used as a fill with dark text on it, never as text on white. */
+  --accent: #ffc61a;
+  --accent-hover: #f0b400;
+  --on-accent: #0e0e10;
+
+  /* Focus: a calm dark ring instead of a colored glow */
+  --accent-ring: rgba(14, 14, 16, 0.14);
+  --accent-soft: #f0f0f0; /* neutral tint behind icons */
+
+  --danger: #c4260d;
+  --danger-soft: #fdeeec;
+
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(14, 14, 16, 0.05);
+  --shadow-md: 0 12px 32px -12px rgba(14, 14, 16, 0.22);
+
+  /* Names used by the login page */
+  --text: var(--ink);
+  --field: #f2f2f2;
+
+  font-family: 'Archivo Variable', 'Noto Sans Arabic Variable', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums; /* digits line up in prices and tables */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Right-to-left (Arabic): arrows and chevrons that point "forward" or "back" are mirrored, so they still mean the same */
+[dir='rtl'] svg.lucide-chevron-right,
+[dir='rtl'] svg.lucide-chevron-left,
+[dir='rtl'] svg.lucide-arrow-right,
+[dir='rtl'] svg.lucide-arrow-left,
+[dir='rtl'] svg.lucide-chevrons-right,
+[dir='rtl'] svg.lucide-chevrons-left,
+[dir='rtl'] svg.lucide-log-out,
+[dir='rtl'] svg.lucide-arrow-up-right,
+[dir='rtl'] svg.lucide-arrow-down-right {
+  transform: scaleX(-1);
+}
+
+/* Phone numbers, plates and amounts keep their left-to-right order inside an Arabic sentence */
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* The orange marker of the active menu link: its rounded side must face the page, not the edge */
+[dir='rtl'] .side__nav a.active::before {
+  border-radius: 4px 0 0 4px;
+}
+
+/* Arabic letters join each other: any extra space between letters (used in headings and small labels) would break the words */
+html[lang='ar'] *,
+html[lang='ar'] *::before,
+html[lang='ar'] *::after {
+  letter-spacing: 0 !important;
+  font-stretch: 100% !important;
+}

@@ -1,0 +1,69 @@
+.car-sale {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.car-sale__current {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.car-sale__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6px;
+  color: var(--ink-2);
+}
+
+.car-sale__who a {
+  color: var(--ink);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.car-sale__who small {
+  margin-inline-start: 4px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.car-sale__price {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.car-sale__price small {
+  color: var(--muted);
+  font-size: 0.9rem;
+  letter-spacing: 0;
+}
+
+.car-sale__current .paidbar {
+  width: 100%;
+}
+
+.car-sale__paid {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.car-sale__off {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.car-sale__skeleton {
+  height: 72px;
+}
+
+.car-sale__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

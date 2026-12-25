@@ -1,0 +1,264 @@
+/* Shared by the account details page (/team/:id) and "My account" (/account). Mobile first. */
+
+.ud-head {
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap; /* on a phone the buttons drop under the name */
+  align-items: center;
+  gap: 16px;
+}
+
+.ud-avatar {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.ud-avatar.is-off {
+  color: var(--muted);
+  background: #e8e8e8;
+  border-color: transparent;
+}
+
+.ud-head__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ud-head h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-stretch: 110%;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.ud-head p {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.ud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 699px) {
+  .ud-actions {
+    width: 100%;
+  }
+
+  .ud-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+.ud-notice {
+  margin-bottom: 16px;
+}
+
+/* ---- Deactivated warning: neutral grey, the red is kept for real danger ---- */
+.ud-banner {
+  margin-bottom: 16px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+}
+
+.ud-banner svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--muted);
+}
+
+.ud-banner strong {
+  display: block;
+}
+
+.ud-banner p {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+/* ---- Info card ---- */
+.ud-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.ud-card {
+  padding: 20px;
+}
+
+.ud-card dl {
+  margin: 12px 0 0;
+}
+
+.ud-card dl > div {
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.ud-card dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.ud-card dt svg {
+  color: var(--muted);
+}
+
+.ud-card dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.ud-card dd a {
+  text-decoration: none;
+}
+
+.ud-card dd a:hover {
+  text-decoration: underline;
+}
+
+/* Same look as the status tag on the cards */
+.ud-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ud-status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.ud-status.is-active i {
+  background: #22a15a;
+}
+
+.ud-status.is-off {
+  color: var(--muted);
+}
+
+.ud-status.is-off i {
+  background: #9a9aa2;
+}
+
+/* ---- Loading ---- */
+.ud-skeleton {
+  height: 180px;
+  border-radius: var(--radius-lg);
+}
+
+.ud-skeleton--head {
+  height: 64px;
+}
+
+/* ---- "My account" page ---- */
+.ud-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.ud-me {
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ud-me__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ud-me__text h2 {
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.ud-me__text p {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+}
+
+.ud-me__text svg {
+  color: var(--muted);
+}
+
+/* The role tag reuses the card's tag look; here it needs its own shape because UserCard.css only styles it inside a card */
+.ud-me .user-card__role {
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.ud-spacer {
+  display: none;
+}
+
+.ud-submit {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 699px) {
+  .ud-submit .btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 700px) {
+  .ud-head h1 {
+    font-size: 2.2rem;
+  }
+
+  .ud-avatar {
+    width: 76px;
+    height: 76px;
+    font-size: 1.6rem;
+  }
+
+  /* Current password alone on the first row, the two new ones side by side under it */
+  .ud-spacer {
+    display: block;
+  }
+}
+
+@media (min-width: 900px) {
+  .ud-grid {
+    max-width: 560px;
+  }
+}

@@ -1,0 +1,149 @@
+/* Phone:
+   Toyota Hilux                    [● Reserved]
+   1237 AB                         Reserved 12 Nov 2026 · Cash
+   Ahmed Salem · 22 33 44 55
+   ▓▓▓▓▓░░░░░                      680,000 MRU
+   300,000 paid
+   From 900px: one table row; the columns line up with .sale-head (see SalesPage.css). */
+.sale-row {
+  border-top: 1px solid var(--line);
+}
+
+.sale-row:first-child {
+  border-top: 0;
+}
+
+.sale-row__link {
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'car state'
+    'who state'
+    'paid price';
+  gap: 6px 12px;
+  align-items: start;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 0.12s;
+}
+
+.sale-row__link:hover {
+  background: var(--surface-2);
+}
+
+.sale-row__link:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px var(--accent-ring);
+}
+
+.sale-row__car {
+  grid-area: car;
+  min-width: 0;
+  display: grid;
+}
+
+.sale-row__who {
+  grid-area: who;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  font-size: 0.9rem;
+}
+
+.sale-row__who strong {
+  font-weight: 600;
+}
+
+.sale-row__car strong {
+  font-weight: 700;
+}
+
+.sale-row__car span,
+.sale-row__who span {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.sale-row__state {
+  grid-area: state;
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  text-align: end;
+}
+
+.sale-row__state span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* the payment terms only fit on a wide screen */
+.sale-row__state .sale-row__terms {
+  display: none;
+}
+
+.sale-row__paid {
+  grid-area: paid;
+  align-self: center;
+  display: grid;
+  gap: 5px;
+}
+
+.sale-row__paid span {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.sale-row__price {
+  grid-area: price;
+  align-self: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: end;
+}
+
+.sale-row__price small {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.sale-row__go {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .sale-row__link {
+    grid-template-columns: var(--sale-cols);
+    grid-template-areas: 'car who state paid price go';
+    align-items: center;
+    gap: 16px;
+  }
+
+  .sale-row__who {
+    display: grid;
+    font-size: 1rem;
+  }
+
+  .sale-row__state {
+    justify-items: start;
+    text-align: start;
+  }
+
+  .sale-row__state .sale-row__terms {
+    display: inline;
+  }
+
+  .sale-row__go {
+    grid-area: go;
+    display: block;
+    color: var(--muted);
+  }
+
+  .sale-row__link:hover .sale-row__go {
+    color: var(--ink);
+  }
+}

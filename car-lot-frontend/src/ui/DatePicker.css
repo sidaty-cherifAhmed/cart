@@ -1,0 +1,194 @@
+.datepicker {
+  position: relative;
+}
+
+/* Looks like the other fields */
+.datepicker__trigger {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 1rem;
+  text-align: start;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.datepicker__trigger svg {
+  flex: none;
+  color: var(--muted);
+}
+
+.datepicker__trigger .is-placeholder {
+  color: #b5b5b5;
+}
+
+.datepicker__trigger:hover {
+  border-color: #bdbdbd;
+}
+
+.datepicker__trigger:focus-visible,
+.datepicker__trigger.is-open {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px var(--accent-ring);
+}
+
+.datepicker__trigger.is-open svg {
+  color: var(--ink);
+}
+
+/* ---- The calendar ---- */
+.datepicker__popup {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-start: 0;
+  z-index: 40;
+  width: min(320px, calc(100vw - 32px));
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  animation: datepicker-in 0.14s ease-out;
+  scroll-margin-bottom: 150px; /* keeps it clear of the phone tab bar */
+}
+
+.datepicker__head {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.datepicker__head strong {
+  font-size: 0.9375rem;
+}
+
+.datepicker__head button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.datepicker__head button:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.datepicker__weekdays,
+.datepicker__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.datepicker__weekdays span {
+  padding: 6px 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.datepicker__grid {
+  gap: 2px;
+}
+
+.datepicker__day {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.datepicker__day:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+/* Days after `max` */
+.datepicker__day:disabled {
+  color: #c4c4c4;
+  cursor: not-allowed;
+}
+
+/* Today gets a small yellow dot under the number */
+.datepicker__day.is-today::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.datepicker__day.is-selected {
+  color: #fff;
+  font-weight: 700;
+  background: var(--ink);
+}
+
+.datepicker__day:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.datepicker__foot {
+  margin-top: 10px;
+  padding-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+}
+
+.datepicker__foot button {
+  height: 34px;
+  padding: 0 12px;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.datepicker__foot button:hover {
+  background: var(--surface-2);
+}
+
+.datepicker__foot button:focus-visible {
+  outline: 2px solid var(--ink);
+}
+
+@keyframes datepicker-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .datepicker__popup {
+    animation: none;
+  }
+}

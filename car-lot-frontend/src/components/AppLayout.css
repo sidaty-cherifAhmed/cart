@@ -1,0 +1,457 @@
+/* Mobile first. Base rules = phone. Then 700px = rail, 1100px = full sidebar. */
+
+.shell {
+  --side-w: 0px;
+  min-height: 100dvh;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  font-size: 1.1rem;
+  font-weight: 800;
+  font-stretch: 115%;
+  letter-spacing: -0.01em;
+}
+
+.logo__mark {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: 11px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--on-accent);
+  font-weight: 800;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+/* The avatar and the name block are links to "My account" */
+a.avatar {
+  text-decoration: none;
+}
+
+a.avatar:focus-visible,
+.side__me:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.side__me {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 12px;
+}
+
+.side__who strong,
+.side__who small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis; /* a long name must not push the log out button away */
+}
+
+/* ================= PHONE ================= */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 60px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(242, 242, 242, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* The team link sits next to the log out button: it lost its place in the tab bar to Sales */
+.topbar__logout,
+.topbar__link {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.topbar__logout:hover,
+.topbar__link:hover {
+  background: var(--surface);
+}
+
+.topbar__link.active {
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.topbar__logout:focus-visible,
+.topbar__link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.side {
+  display: none;
+}
+
+.shell__content {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+
+.tabbar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 30;
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* Home, Cars, Sales, Customers, Expenses, Add (Team is in the top bar) */
+  align-items: end;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line);
+}
+
+.tabbar a,
+.tabbar button {
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.tabbar a {
+  position: relative;
+}
+
+.tabbar a.active {
+  color: var(--ink);
+}
+
+/* A small yellow bar on top marks the current tab */
+.tabbar a.active::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  width: 28px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 0 0 3px 3px;
+}
+
+/* The middle "Add" button floats above the bar */
+.tabbar__fab {
+  width: 50px;
+  height: 50px;
+  margin-top: -24px;
+  display: grid;
+  place-items: center;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: 17px;
+  box-shadow: 0 8px 18px -8px rgba(14, 14, 16, 0.5);
+}
+
+.tabbar__add {
+  color: var(--ink-2);
+}
+
+.tabbar a:focus-visible,
+.tabbar button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+/* ================= TABLET: icon rail ================= */
+
+@media (min-width: 700px) {
+  .shell {
+    --side-w: 88px;
+  }
+
+  .topbar,
+  .tabbar {
+    display: none;
+  }
+
+  .shell__content {
+    margin-inline-start: var(--side-w);
+    padding-bottom: 0;
+  }
+
+  .side {
+    position: fixed;
+    inset-block: 0;
+    inset-inline: 0 auto;
+    z-index: 30;
+    width: var(--side-w);
+    padding: 22px 14px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    color: #fff;
+    background: #0e0e10;
+    border-inline-end: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .side .logo {
+    margin-bottom: 28px;
+    justify-content: center;
+  }
+
+  .logo__text,
+  .side__group,
+  .side__soon,
+  .side__who,
+  .side__nav a span,
+  .side__link-off {
+    display: none; /* rail = icons only */
+  }
+
+  .side__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-height: 0; /* lets the links scroll inside the sidebar on short screens instead of covering the user card */
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .side__nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .side__nav a {
+    position: relative;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #a0a0a6;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .side__nav a:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .side__nav a.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .side__nav a.active svg {
+    color: var(--accent);
+  }
+
+  .side__nav a:focus-visible,
+  .side__user button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--accent);
+  }
+
+  .side__user {
+    flex: none;
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .side__user button {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    color: #a0a0a6;
+    background: rgba(255, 255, 255, 0.06);
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .side__user button:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+  }
+}
+
+/* ================= DESKTOP: full sidebar ================= */
+
+@media (min-width: 1100px) {
+  .shell {
+    --side-w: 272px;
+  }
+
+  .side {
+    padding: 24px 16px 18px;
+  }
+
+  .side .logo {
+    padding: 0 8px;
+    justify-content: flex-start;
+  }
+
+  .logo__text {
+    display: inline;
+  }
+
+  .side__group {
+    display: block;
+    margin: 20px 12px 6px;
+    color: #6b6b72;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .side__group:first-child {
+    margin-top: 0;
+  }
+
+  .side__nav a {
+    justify-content: flex-start;
+    padding: 0 14px;
+  }
+
+  .side__nav a span {
+    display: inline;
+  }
+
+  /* Orange marker on the edge of the active link */
+  .side__nav a.active::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: -16px;
+    top: 12px;
+    bottom: 12px;
+    width: 4px;
+    background: var(--accent);
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* Dimmed, not clickable */
+  .side__link-off {
+    height: 44px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #5a5a60;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: default;
+  }
+
+  .side__link-off span {
+    display: inline;
+  }
+
+  .side__user {
+    padding: 12px;
+    flex-direction: row;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+  }
+
+  .side__me {
+    flex: 1; /* takes the free space, the log out button stays on the right */
+  }
+
+  .side__who {
+    display: block;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .side__who strong {
+    display: block;
+    font-size: 0.9375rem;
+  }
+
+  .side__who small {
+    color: #a0a0a6;
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side__nav a {
+    transition: none;
+  }
+}
+
+/* The language switch in the sidebar: a little air around it, light text on the dark rail */
+.side__lang {
+  margin: 0 16px 10px;
+  color: #fff;
+  justify-content: center;
+}
+
+
+@media (min-width: 700px) and (max-width: 1099px) {
+  .side__lang {
+    margin: 0 8px 10px;
+    flex-direction: column;
+  }
+
+  .side__lang .lang__long {
+    display: none;
+  }
+
+  .side__lang .lang__short {
+    display: inline;
+  }
+}

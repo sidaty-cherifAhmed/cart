@@ -1,0 +1,153 @@
+/* Mobile first: title, photos, then the info cards. Desktop: photos left, info right (sticky). */
+.d-head {
+  margin-bottom: 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.d-head h1 {
+  margin-top: 10px;
+  font-size: 1.9rem;
+  font-weight: 700;
+  font-stretch: 110%;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+/* The brand sits above the model, small and spaced out */
+.d-head h1 small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-stretch: 100%;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.d-layout {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+
+.d-side {
+  display: grid;
+  gap: 16px;
+}
+
+/* ---- Price ---- */
+.d-price {
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.d-price > div + div {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.d-price__label {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.d-price__value {
+  margin-top: 2px;
+  font-size: 2rem;
+  font-weight: 800;
+  font-stretch: 108%;
+  letter-spacing: -0.03em;
+}
+
+.d-price__value span {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* ---- Specifications ---- */
+.d-specs {
+  padding: 20px;
+}
+
+.d-specs dl {
+  margin: 12px 0 0;
+}
+
+.d-specs dl > div {
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.d-specs dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.d-specs dt svg {
+  color: var(--muted);
+}
+
+.d-specs dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: end;
+  overflow-wrap: anywhere; /* a long VIN must not overflow on phones */
+}
+
+/* ---- Notes ---- */
+.d-notes {
+  padding: 20px;
+}
+
+.d-notes p {
+  margin-top: 10px;
+  color: var(--ink-2);
+  white-space: pre-line; /* keeps the line breaks the user typed */
+}
+
+/* ---- Loading ---- */
+.d-skeleton {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-lg);
+}
+
+.d-skeleton--side {
+  aspect-ratio: auto;
+  height: 360px;
+}
+
+@media (min-width: 700px) {
+  .d-head {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .d-head h1 {
+    font-size: 2.4rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .d-layout {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .d-side {
+    position: sticky;
+    top: 24px;
+  }
+}

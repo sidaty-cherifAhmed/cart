@@ -1,0 +1,33 @@
+.paidbar {
+  height: 6px;
+  overflow: hidden;
+  background: #e6e6e6;
+  border-radius: 999px;
+}
+
+.paidbar i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.paidbar.is-faded i {
+  background: #b5b5b5;
+}
+
+/* On the dark money block: a dim track and the accent as the fill */
+.paidbar--dark {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.paidbar--dark i {
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paidbar i {
+    transition: none;
+  }
+}

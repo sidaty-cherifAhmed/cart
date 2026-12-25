@@ -1,0 +1,91 @@
+/* Where the sale stands: three numbers in a quiet grey strip above the form */
+.pf-sum {
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.pf-sum div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.pf-sum span {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pf-sum strong {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* In a form the chips wrap onto several lines instead of swiping sideways */
+.pf-chips.seg--chips {
+  margin-inline: 0;
+  padding-inline: 0;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.pf-chips .seg__item {
+  min-height: 40px;
+  padding: 0 14px;
+  gap: 7px;
+}
+
+.pf-chips .seg__item svg {
+  color: var(--muted);
+}
+
+.pf-chips .seg__item[aria-checked='true'] svg {
+  color: var(--accent);
+}
+
+/* A text button under the amount that fills in the biggest amount that is allowed */
+.pf-fill {
+  justify-self: start;
+  padding: 4px 0;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.pf-fill:hover {
+  color: var(--ink);
+}
+
+.pf-fill:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-ring);
+  border-radius: 4px;
+}
+
+.pf-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.pf-note {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}

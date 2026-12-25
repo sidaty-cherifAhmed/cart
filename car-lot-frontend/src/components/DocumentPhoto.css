@@ -1,0 +1,206 @@
+.doc {
+  padding: 14px 0;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.doc:first-of-type {
+  margin-top: 8px;
+}
+
+.doc__head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink-2);
+}
+
+.doc__chip {
+  padding: 3px 10px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+}
+
+.doc__chip.is-on {
+  color: var(--ink);
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+}
+
+.doc__empty {
+  width: 100%;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+}
+
+/* The "Show photo" button looks like an invitation, not like a toolbar button */
+.doc__show {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--surface-2);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.doc__show:hover:not(:disabled) {
+  background: var(--surface);
+  border-color: var(--ink);
+}
+
+.doc__show:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.doc__show:focus-visible,
+.doc__image:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--accent-ring);
+}
+
+/* The shown photo: contained (never cropped, an ID must be readable), click to enlarge */
+.doc__image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  overflow: hidden;
+  background: #e8e8e8;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: zoom-in;
+}
+
+.doc__image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.doc__image span {
+  position: absolute;
+  inset-inline-end: 10px;
+  bottom: 10px;
+  padding: 5px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(14, 14, 16, 0.65);
+  backdrop-filter: blur(6px);
+  border-radius: 999px;
+}
+
+.doc .alert {
+  width: 100%;
+}
+
+/* ---- Full size popup ---- */
+.doc-zoom {
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+}
+
+.doc-zoom::backdrop {
+  background: rgba(14, 14, 16, 0.85);
+  backdrop-filter: blur(4px);
+}
+
+.doc-zoom img {
+  max-width: 96vw;
+  max-height: 96dvh;
+  display: block;
+  object-fit: contain;
+  border-radius: var(--radius);
+}
+
+.doc-zoom__close {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(14, 14, 16, 0.7);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.doc-zoom__close:focus-visible {
+  outline: 3px solid #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doc__show {
+    transition: none;
+  }
+}
+
+/* ---- Upload / replace / delete buttons ---- */
+.doc__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* A <label> that looks like a button; the real file input inside it is invisible but still
+   reachable with the keyboard */
+.doc__upload,
+.doc__file {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.doc__upload {
+  width: 100%;
+}
+
+.doc input[type='file'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.doc label.btn:has(input:focus-visible) {
+  box-shadow: 0 0 0 4px var(--accent-ring);
+}
+
+.doc label.btn.is-busy {
+  opacity: 0.6;
+  cursor: progress;
+}

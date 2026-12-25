@@ -1,0 +1,64 @@
+.cust-rent {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.cust-rent__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cust-rent__list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.cust-rent__list a {
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.cust-rent__list a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cust-rent__list svg {
+  flex: none;
+  color: var(--muted);
+}
+
+.cust-rent__car {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+
+.cust-rent__car strong {
+  font-weight: 700;
+}
+
+.cust-rent__car small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.cust-rent__off {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.cust-rent__skeleton {
+  height: 64px;
+}
+
+.cust-rent__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

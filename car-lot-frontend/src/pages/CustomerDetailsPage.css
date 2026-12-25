@@ -1,0 +1,192 @@
+/* Mobile first: everything stacked. From 900px the two info cards sit side by side. */
+.cd-head {
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap; /* on a phone the buttons drop under the name */
+  align-items: center;
+  gap: 16px;
+}
+
+.cd-avatar {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.cd-avatar.is-blacklisted {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: #efc9c1;
+}
+
+.cd-head__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.cd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 699px) {
+  .cd-actions {
+    width: 100%;
+  }
+
+  .cd-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+.cd-head h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-stretch: 110%;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  overflow-wrap: anywhere; /* a very long name must not break the layout */
+}
+
+.cd-head p {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+/* ---- Blacklist warning ---- */
+.cd-banner {
+  margin-bottom: 16px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border: 1px solid #efc9c1;
+  border-radius: var(--radius-lg);
+}
+
+.cd-banner svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.cd-banner strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.cd-banner p {
+  margin-top: 4px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* ---- Info cards ---- */
+.cd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.cd-card {
+  padding: 20px;
+}
+
+.cd-card dl {
+  margin: 12px 0 0;
+}
+
+.cd-card dl > div {
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.cd-card dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.cd-card dt svg {
+  color: var(--muted);
+}
+
+.cd-card dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.cd-card dd a {
+  text-decoration: none;
+}
+
+.cd-card dd a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Documents (the photos themselves are in DocumentPhoto.css) ---- */
+.cd-private {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* ---- Notes ---- */
+.cd-notes p {
+  margin-top: 10px;
+  color: var(--ink-2);
+  white-space: pre-line; /* keeps the line breaks the user typed */
+  overflow-wrap: anywhere;
+}
+
+/* ---- Loading ---- */
+.cd-skeleton {
+  height: 200px;
+  border-radius: var(--radius-lg);
+}
+
+.cd-skeleton--head {
+  height: 64px;
+}
+
+@media (min-width: 700px) {
+  .cd-head h1 {
+    font-size: 2.2rem;
+  }
+
+  .cd-avatar {
+    width: 76px;
+    height: 76px;
+    font-size: 1.6rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .cd-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .cd-notes {
+    grid-column: 1 / -1;
+  }
+}

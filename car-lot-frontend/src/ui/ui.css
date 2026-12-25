@@ -1,0 +1,524 @@
+/* Shared building blocks used by every page: page frame, card, buttons, fields, badges. */
+
+/* ---------- Page frame ---------- */
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+.page-head {
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.page-head h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.page-head p {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.crumb {
+  margin-bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.crumb:hover {
+  color: var(--ink);
+}
+
+@media (min-width: 700px) {
+  .page {
+    padding: 32px 32px 56px;
+  }
+
+  .page-head h1 {
+    font-size: 2rem;
+  }
+}
+
+/* ---------- Card ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.card__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.card__title svg {
+  color: var(--ink-2);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  height: 44px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: #bdbdbd;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--accent-ring);
+}
+
+.btn--primary {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn--danger {
+  color: var(--danger);
+  border-color: #efc9c1;
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+  border-color: #e5aea3;
+}
+
+.btn--sm {
+  height: 36px;
+  padding: 0 12px;
+  font-size: 0.875rem;
+}
+
+.btn--icon {
+  width: 44px;
+  padding: 0;
+}
+
+/* ---------- Fields (label + input with an icon) ---------- */
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* lets long content shrink instead of overflowing */
+  gap: 6px;
+  min-width: 0;
+  align-content: start; /* in a grid row with a taller neighbour (e.g. one has a hint), keep label + input at the top */
+}
+
+.field__label {
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.field__hint {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input > svg {
+  position: absolute;
+  inset-inline-start: 14px;
+  color: var(--muted);
+  pointer-events: none;
+  transition: color 0.15s;
+}
+
+.input input,
+.input textarea {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  color: var(--ink);
+  font-size: 1rem; /* 16px stops iOS from zooming on focus */
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  outline: none;
+  appearance: none; /* removes the browser default look (search, number...) */
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input--icon input {
+  padding-inline-start: 44px;
+}
+
+.input--suffix input {
+  padding-inline-end: 52px;
+}
+
+.input textarea {
+  height: auto;
+  min-height: 112px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+.input input::placeholder,
+.input textarea::placeholder {
+  color: #b5b5b5;
+}
+
+.input input:hover,
+.input textarea:hover {
+  border-color: #bdbdbd;
+}
+
+.input input:focus,
+.input textarea:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px var(--accent-ring);
+}
+
+.input:focus-within > svg {
+  color: var(--ink);
+}
+
+.input__suffix {
+  position: absolute;
+  inset-inline-end: 14px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Hide the little up/down arrows of number inputs: they look dated */
+.input input[type='number']::-webkit-outer-spin-button,
+.input input[type='number']::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.input input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* ---------- Status badge: a neutral pill, only the small dot carries a color ---------- */
+.badge {
+  padding: 4px 11px 4px 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.badge i {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.badge--available i {
+  background: #22a15a;
+}
+
+.badge--reserved i {
+  background: #f2a900;
+}
+
+.badge--rented i {
+  background: #3b73e6;
+}
+
+.badge--maintenance i {
+  background: #9a9aa2;
+}
+
+/* Sold is the one filled badge: the car is gone. A completed sale is the same thing, seen from the sale. */
+.badge--sold,
+.badge--completed {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.badge--sold i,
+.badge--completed i {
+  background: #fff;
+}
+
+/* Rental stages (the badge of a rental): out = blue dot like a rented car, overdue = the one red,
+   to pay = amber, ready to close = green, closed = filled like a completed sale */
+.badge--out i {
+  background: #3b73e6;
+}
+
+.badge--overdue {
+  color: var(--danger);
+  border-color: #efc9c1;
+  background: var(--danger-soft);
+}
+
+.badge--overdue i {
+  background: var(--danger);
+}
+
+.badge--topay i {
+  background: #f2a900;
+}
+
+.badge--ready i {
+  background: #22a15a;
+}
+
+.badge--closed {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.badge--closed i {
+  background: #fff;
+}
+
+/* A cancelled sale fades out */
+.badge--cancelled {
+  color: var(--muted);
+}
+
+.badge--cancelled i {
+  background: #c4c4c4;
+}
+
+/* ---------- Message blocks (empty / error) ---------- */
+.state {
+  padding: 56px 20px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.state__icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--accent-soft);
+  border-radius: 18px;
+}
+
+.state h2 {
+  font-size: 1.1rem;
+}
+
+.state p {
+  max-width: 36ch;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+
+.alert {
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--danger);
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: var(--danger-soft);
+  border-radius: var(--radius);
+}
+
+.alert svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+/* ---------- Loading skeleton: flat grey that gently fades ---------- */
+.skeleton {
+  background: #e8e8e8;
+  border-radius: var(--radius);
+  animation: fade 1.2s ease-in-out infinite;
+}
+
+@keyframes fade {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+
+  .btn {
+    transition: none;
+  }
+}
+
+/* Narrower page for forms */
+.page--narrow {
+  max-width: 880px;
+}
+
+/* ---------- Form layout (shared by the car form and the customer form) ----------
+   Mobile first: one column. Two columns from 700px. */
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.form-card {
+  padding: 18px;
+  display: grid;
+  gap: 18px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+/* Bottom bar: stays on screen while you scroll a long form, above the phone tab bar */
+.form-bar {
+  position: sticky;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  z-index: 10;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 700px) {
+  .form-card {
+    padding: 24px;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-bar {
+    bottom: 16px;
+    padding: 12px 16px;
+    grid-template-columns: auto auto;
+    justify-content: end;
+  }
+}
+
+/* ---------- Password field: the eye button on the right shows or hides the characters ---------- */
+.input--toggle input {
+  padding-inline-end: 50px;
+}
+
+/* Edge draws its own eye on password fields; we have ours */
+.input input::-ms-reveal,
+.input input::-ms-clear {
+  display: none;
+}
+
+.input__toggle {
+  position: absolute;
+  inset-inline-end: 4px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.input__toggle:hover {
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.input__toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+/* Good news, in the same shape as .alert but without the red */
+.alert--ok {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
+/* Text only for screen readers (for example "Received" before an amount that shows just "+300,000") */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

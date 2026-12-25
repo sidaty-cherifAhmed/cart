@@ -1,0 +1,210 @@
+/* "Cars by status": a tall segmented bar, its legend, and the figures under it. */
+.seg {
+  display: grid;
+  gap: 10px;
+}
+
+/* The bar: 28px tall, never more. Each part is its own block with 4px corners; a 2px gap separates them. */
+.seg__bar {
+  height: 28px;
+  display: flex;
+  gap: 2px;
+}
+
+.seg__part {
+  min-width: 4px;
+  padding: 0 6px;
+  display: flex;
+  align-items: center; /* the share is printed at the leading edge of the block */
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap; /* a label that does not fit is never printed (see MIN_SHARE_TO_PRINT), never clipped */
+  border-radius: 4px;
+  cursor: default;
+  transition: opacity 0.15s;
+}
+
+/* While the pointer is on one part, the others step back */
+.seg__part.is-dim {
+  opacity: 0.4;
+}
+
+/* A fixed-height line: it does not make the card jump when the text changes */
+.seg__readout {
+  min-height: 1.2em;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.seg__legend {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+
+.seg__legend li {
+  padding: 5px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  border-top: 1px solid var(--line);
+}
+
+.seg__legend li:first-child {
+  border-top: 0;
+}
+
+/* The colored key is a small square; the text stays in the text inks */
+.seg__legend i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.seg__legend span {
+  flex: 1;
+  color: var(--ink-2);
+}
+
+.seg__legend b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.seg__legend li.is-zero span,
+.seg__legend li.is-zero b {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.seg__legend li.is-zero i {
+  opacity: 0.45;
+}
+
+/* ---- Under the bar ---- */
+.stockfoot {
+  padding-top: 12px;
+  display: grid;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.stockfoot__figures {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stockfoot__figures dt {
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.stockfoot__figures dd {
+  margin: 2px 0 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+  font-variant-numeric: proportional-nums;
+}
+
+.stockfoot__figures small {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.stockfoot__figures p {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  line-height: 1.3;
+}
+
+/* The meter: a thin bar, its track a light step of the same blue as its fill */
+.meter {
+  height: 8px;
+  margin-top: 6px;
+  background: #257de026;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.stockfoot__old h3 {
+  margin-bottom: 4px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.stockfoot__calm,
+.stockfoot__more {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.stockfoot__old ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stockfoot__old a {
+  margin: 0 -8px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.stockfoot__old a:hover {
+  background: var(--surface-2);
+}
+
+.stockfoot__old a:focus-visible {
+  outline: 3px solid var(--accent-ring);
+  outline-offset: -2px;
+}
+
+.stockfoot__old b,
+.stockfoot__old small {
+  display: block;
+}
+
+.stockfoot__old b {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.stockfoot__old small {
+  color: var(--muted);
+  font-size: 0.6875rem;
+}
+
+.stockfoot__days {
+  text-align: end;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seg__part {
+    transition: none;
+  }
+}

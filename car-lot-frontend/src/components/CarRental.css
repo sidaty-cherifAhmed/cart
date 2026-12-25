@@ -1,0 +1,56 @@
+.car-rent {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.car-rent__current {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.car-rent__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6px;
+  color: var(--ink-2);
+}
+
+.car-rent__who a {
+  color: var(--ink);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.car-rent__who small {
+  margin-inline-start: 4px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.car-rent__due {
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+
+.car-rent__due.is-late {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.car-rent__off {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.car-rent__skeleton {
+  height: 72px;
+}
+
+.car-rent__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

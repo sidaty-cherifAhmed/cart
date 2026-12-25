@@ -1,0 +1,21 @@
+/* In the form the category chips wrap onto several lines instead of swiping sideways */
+.exf-cats.seg--chips {
+  margin-inline: 0;
+  padding-inline: 0;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.exf-cats .seg__item {
+  min-height: 40px;
+  padding: 0 14px;
+  gap: 7px;
+}
+
+.exf-cats .seg__item svg {
+  color: var(--muted);
+}
+
+.exf-cats .seg__item[aria-checked='true'] svg {
+  color: var(--accent);
+}

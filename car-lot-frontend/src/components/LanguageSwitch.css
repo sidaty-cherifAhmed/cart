@@ -1,0 +1,50 @@
+/* The language switch: two small buttons, the chosen one filled */
+.lang {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  background: rgba(127, 127, 127, 0.16);
+  border-radius: 10px;
+}
+
+.lang button {
+  min-height: 28px;
+  padding: 0 10px;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.lang button:hover {
+  opacity: 1;
+}
+
+.lang button.is-on {
+  color: var(--on-accent);
+  background: var(--accent);
+  opacity: 1;
+}
+
+.lang button:focus-visible {
+  outline: 3px solid var(--accent-ring);
+  outline-offset: 1px;
+}
+
+.lang__short {
+  display: none;
+}
+
+/* The rail is narrow: short names, one under the other */
+.lang--rail .lang__long {
+  display: none;
+}
+
+.lang--rail .lang__short {
+  display: inline;
+}

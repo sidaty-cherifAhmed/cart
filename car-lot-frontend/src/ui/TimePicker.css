@@ -1,0 +1,54 @@
+/* Looks like one text field with a clock on the left and "HH : MM" inside */
+.timepicker {
+  height: 46px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.timepicker:hover {
+  border-color: #bdbdbd;
+}
+
+.timepicker:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px var(--accent-ring);
+}
+
+.timepicker > svg {
+  flex: none;
+  color: var(--muted);
+}
+
+.timepicker:focus-within > svg {
+  color: var(--ink);
+}
+
+.timepicker input {
+  width: 2.2ch;
+  min-width: 0;
+  padding: 0;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem; /* 16px stops iOS from zooming on focus */
+  text-align: center;
+  background: none;
+  border: 0;
+  outline: none;
+  appearance: none;
+}
+
+.timepicker input::placeholder {
+  color: #b5b5b5;
+}
+
+.timepicker span {
+  color: var(--muted);
+  font-weight: 700;
+}

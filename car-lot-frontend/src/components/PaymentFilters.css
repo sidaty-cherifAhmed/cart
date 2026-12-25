@@ -1,0 +1,55 @@
+/* Mobile first, one column:
+   [ search ] [ sort ] [ type chips ] [ method chips ] [ period chips ] [ from / to ]
+   Desktop: search + sort on one row, the chips below. */
+.pfilters {
+  margin-bottom: 16px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+/* chips run to the card edge on phones: cancel the card padding */
+.pfilters__chips {
+  margin-inline: -14px;
+  padding-inline: 14px;
+}
+
+.pfilters__when {
+  display: grid;
+  gap: 12px;
+}
+
+.pfilters__dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 700px) {
+  .pfilters {
+    padding: 16px;
+    grid-template-columns: minmax(0, 1fr) 200px;
+    align-items: start;
+  }
+
+  .pfilters__chips,
+  .pfilters__when {
+    grid-column: 1 / -1;
+  }
+
+  .pfilters__chips {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .pfilters__when {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+  }
+
+  .pfilters__dates {
+    max-width: 380px;
+  }
+}

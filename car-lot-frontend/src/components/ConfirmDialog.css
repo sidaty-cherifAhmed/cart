@@ -1,0 +1,92 @@
+.confirm {
+  width: min(420px, calc(100% - 32px));
+  padding: 24px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 0;
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.confirm[open] {
+  animation: confirm-in 0.18s ease-out;
+}
+
+.confirm::backdrop {
+  background: rgba(14, 14, 16, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.confirm__icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-radius: 14px;
+}
+
+.confirm h2 {
+  margin-bottom: 6px;
+  font-size: 1.2rem;
+}
+
+.confirm > p {
+  margin-bottom: 18px;
+  color: var(--ink-2);
+}
+
+/* Neutral dialogs (undoing something) don't use the warning red */
+.confirm--neutral .confirm__icon {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
+.confirm__body {
+  margin-bottom: 18px;
+}
+
+.confirm .alert {
+  margin-bottom: 16px;
+}
+
+.confirm__buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.confirm__danger {
+  color: #fff;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.confirm__danger:hover:not(:disabled) {
+  color: #fff;
+  background: #a31f0a;
+  border-color: #a31f0a;
+}
+
+@keyframes confirm-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirm[open] {
+    animation: none;
+  }
+}
+
+/* Character counter under a text field inside a dialog */
+.confirm .confirm__count {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: end;
+}

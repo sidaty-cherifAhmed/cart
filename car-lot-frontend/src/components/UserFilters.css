@@ -1,0 +1,59 @@
+/* Mobile first:
+   [ search          ]
+   [ role chips ...  ]  (swipe sideways)
+   [ status chips .. ]  (swipe sideways)
+   [ sort            ]
+   Desktop: search + sort on one row, both chip rows together on the next row. */
+.ufilters {
+  margin-bottom: 20px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.ufilters__search {
+  grid-row: 1;
+}
+
+.ufilters__chips {
+  grid-row: 2;
+  display: grid;
+  gap: 12px;
+}
+
+/* On phones the chips run to the card edge: cancel the card padding (the chips scroll sideways) */
+.ufilters__chips .seg--chips {
+  margin-inline: -14px;
+  padding-inline: 14px;
+}
+
+.ufilters__sort {
+  grid-row: 3;
+}
+
+@media (min-width: 700px) {
+  .ufilters {
+    padding: 16px;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    align-items: center;
+  }
+
+  .ufilters__search,
+  .ufilters__sort {
+    grid-row: 1;
+  }
+
+  .ufilters__chips {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+  }
+
+  .ufilters__chips .seg--chips {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}

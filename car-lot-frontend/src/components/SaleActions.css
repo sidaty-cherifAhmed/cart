@@ -1,0 +1,35 @@
+/* Phone: the buttons share the row. Larger screens: natural width. */
+.sale-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.sale-actions__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sale-actions__row .btn {
+  flex: 1 1 auto;
+}
+
+.sale-actions__hints {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  list-style: none;
+}
+
+@media (min-width: 700px) {
+  .sale-actions__row .btn {
+    flex: none;
+  }
+
+  .sale-actions__hints {
+    max-width: 44ch;
+  }
+}

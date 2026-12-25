@@ -1,0 +1,62 @@
+/* Phone: the buttons share the row. Larger screens: natural width. */
+.rental-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.rental-actions__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rental-actions__row .btn {
+  flex: 1 1 auto;
+}
+
+.rental-actions__hint {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* The "needs maintenance" tick inside the close dialog */
+.rental-actions__check {
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: start;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.rental-actions__check input {
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  flex: none;
+  accent-color: var(--ink);
+}
+
+.rental-actions__check span {
+  display: grid;
+  font-weight: 600;
+}
+
+.rental-actions__check small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+@media (min-width: 700px) {
+  .rental-actions__row .btn {
+    flex: none;
+  }
+
+  .rental-actions__hint {
+    max-width: 44ch;
+  }
+}

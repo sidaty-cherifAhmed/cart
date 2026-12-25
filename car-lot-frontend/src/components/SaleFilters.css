@@ -1,0 +1,75 @@
+/* Mobile first, one column:
+   [ search ] [ car ] [ customer ] [ sort ] [ status chips ] [ terms chips ] [ period chips ] [ from / to ]
+   Desktop: search + sort on the first row, car + customer on the second, the chips below. */
+.sfilters {
+  margin-bottom: 16px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+/* chips run to the card edge on phones: cancel the card padding */
+.sfilters__status,
+.sfilters__more .seg--chips {
+  margin-inline: -14px;
+  padding-inline: 14px;
+}
+
+.sfilters__more {
+  display: grid;
+  gap: 12px;
+}
+
+.sfilters__dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 700px) {
+  .sfilters {
+    padding: 16px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 200px;
+    align-items: start;
+  }
+
+  .sfilters__search {
+    grid-column: 1 / 3;
+  }
+
+  .sfilters__car {
+    grid-column: 1;
+  }
+
+  .sfilters__customer {
+    grid-column: 2;
+  }
+
+  .sfilters__sort {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .sfilters__status,
+  .sfilters__more {
+    grid-column: 1 / -1;
+  }
+
+  .sfilters__status,
+  .sfilters__more .seg--chips {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .sfilters__more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+  }
+
+  .sfilters__dates {
+    max-width: 380px;
+  }
+}

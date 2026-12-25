@@ -1,0 +1,272 @@
+/* Mobile first: head, the money block, then payments and details stacked. From 900px they sit side by side. */
+.sd-head {
+  margin-bottom: 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.sd-head h1 {
+  margin-top: 10px;
+  font-size: 1.9rem;
+  font-weight: 700;
+  font-stretch: 110%;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+/* "Sale #12" sits above the car, small and spaced out (same idea as the brand on the car page) */
+.sd-head h1 small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-stretch: 100%;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sd-head p {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.sd-head p a {
+  color: var(--ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 900px) {
+  .sd-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+}
+
+/* ---- The money: one dark, flat block, like the total on the expenses page ---- */
+.sd-money {
+  margin-bottom: 16px;
+  padding: 18px 20px;
+  display: grid;
+  gap: 14px;
+  color: #fff;
+  background: var(--ink);
+  border-radius: var(--radius-lg);
+}
+
+.sd-money.is-cancelled {
+  background: #3a3a40;
+}
+
+.sd-money__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px 24px;
+}
+
+.sd-money__label {
+  color: #a0a0a6;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sd-money__value {
+  margin-top: 2px;
+  font-size: 2rem;
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.sd-money__value span {
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.sd-money__due {
+  color: #a0a0a6;
+  font-size: 0.875rem;
+}
+
+.sd-money__due.is-late {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.sd-money__stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sd-money__stats div {
+  min-width: 0;
+}
+
+.sd-money__stats dt {
+  color: #a0a0a6;
+  font-size: 0.75rem;
+}
+
+.sd-money__stats dd {
+  margin: 2px 0 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 900px) {
+  .sd-money {
+    padding: 22px 24px;
+  }
+
+  .sd-money__value {
+    font-size: 2.4rem;
+  }
+
+  .sd-money__stats dd {
+    font-size: 1.05rem;
+  }
+}
+
+/* ---- Payments and details ---- */
+.sd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .sd-grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}
+
+.sd-payments {
+  overflow: hidden;
+}
+
+.sd-payments__head {
+  padding: 16px 16px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sd-payments__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sd-payments__none {
+  padding: 28px 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.sd-info {
+  padding: 20px;
+}
+
+.sd-info dl {
+  margin: 12px 0 0;
+}
+
+.sd-info dl > div {
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.sd-info dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.sd-info dt svg {
+  color: var(--muted);
+}
+
+.sd-info dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.sd-info dd a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.sd-info dd a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sd-info dd small {
+  margin-inline-start: 8px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.sd-notes {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.sd-notes h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.sd-notes p {
+  margin-top: 6px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* ---- Loading placeholder ---- */
+.sd-skeleton {
+  height: 220px;
+}
+
+.sd-skeleton--head {
+  height: 90px;
+  margin-bottom: 20px;
+}
+
+.sd-skeleton--money {
+  height: 150px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-lg);
+}
+
+.sd-grid .sd-skeleton {
+  border-radius: var(--radius-lg);
+}

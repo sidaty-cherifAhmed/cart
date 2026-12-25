@@ -1,0 +1,130 @@
+/* The frame of a dashboard chart. Quiet on purpose: the data is the only thing allowed to be loud. */
+.chart {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0; /* lets a chart shrink inside a grid column instead of pushing the page wider */
+}
+
+.chart__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chart__head h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.chart__head p {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* Chart | Table: two small icon buttons, the active one filled */
+.chart__switch {
+  flex: none;
+  padding: 2px;
+  display: flex;
+  gap: 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.chart__switch button {
+  width: 30px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.chart__switch button:hover {
+  color: var(--ink);
+}
+
+.chart__switch button.is-on {
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.chart__switch button:focus-visible {
+  outline: 3px solid var(--accent-ring);
+  outline-offset: 1px;
+}
+
+/* The canvas needs a positioned parent with a fixed height, so it can fill it */
+.chart__body {
+  position: relative;
+  min-width: 0;
+}
+
+.chart__empty {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 16px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+}
+
+/* The table view: plain, readable, numbers aligned to the right */
+.chart__tablewrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.chart__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.chart__table th,
+.chart__table td {
+  padding: 8px 12px;
+  text-align: start;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+
+.chart__table thead th {
+  position: sticky;
+  top: 0;
+  color: var(--ink-2);
+  font-weight: 600;
+  background: var(--surface-2);
+}
+
+.chart__table tbody th {
+  font-weight: 600;
+}
+
+.chart__table tbody tr:last-child th,
+.chart__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.chart__table .is-num {
+  text-align: end;
+}
+
+@media (min-width: 700px) {
+  .chart {
+    padding: 20px;
+  }
+}

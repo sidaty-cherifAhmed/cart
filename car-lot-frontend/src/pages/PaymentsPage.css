@@ -1,0 +1,27 @@
+/* Old results while the new ones load */
+.payments-stale {
+  opacity: 0.5;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+.payments-card {
+  overflow: hidden;
+}
+
+.payments-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- Loading placeholder ---- */
+.payments-skeleton {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.payments-skeleton .skeleton {
+  height: 64px;
+}

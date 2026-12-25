@@ -1,0 +1,120 @@
+/* Old results while the new ones load */
+.exp-stale {
+  opacity: 0.5;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+/* ---- The total of what is shown: one dark, flat block, like a till receipt total ---- */
+.exp-total {
+  margin-bottom: 16px;
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 24px;
+  color: #fff;
+  background: var(--ink);
+  border-radius: var(--radius-lg);
+}
+
+.exp-total__label {
+  color: #a0a0a6;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.exp-total__value {
+  margin-top: 2px;
+  font-size: 2rem;
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.exp-total__value span {
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.exp-total__note {
+  color: #a0a0a6;
+  font-size: 0.875rem;
+}
+
+/* ---- The list ---- */
+.exp-card {
+  overflow: hidden;
+}
+
+.exp-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exp-head {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .exp-card {
+    /* the row and the column titles share these widths: icon, what, car + date, amount, buttons */
+    --exp-cols: 40px minmax(0, 1.1fr) minmax(0, 1.6fr) 130px 84px;
+  }
+
+  .exp-head {
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: var(--exp-cols);
+    gap: 16px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .exp-head__meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 150px;
+    column-gap: 16px;
+  }
+
+  .exp-head__amount {
+    text-align: end;
+  }
+
+  .exp-total {
+    padding: 22px 24px;
+  }
+
+  .exp-total__value {
+    font-size: 2.4rem;
+  }
+}
+
+/* ---- Loading placeholder ---- */
+.exp-skeleton--total {
+  height: 96px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-lg);
+}
+
+.exp-skeleton-list {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.exp-skeleton-list .skeleton {
+  height: 56px;
+}

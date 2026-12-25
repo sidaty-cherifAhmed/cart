@@ -1,0 +1,47 @@
+/* Mobile first:
+   [ search          ]
+   [ chips ...       ]  (swipe sideways)
+   [ sort            ]
+   Desktop: search + sort on one row, chips below. */
+.cfilters {
+  margin-bottom: 20px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.cfilters__search {
+  grid-row: 1;
+}
+
+.cfilters__state {
+  grid-row: 2;
+  /* chips run to the card edge on phones: cancel the card padding */
+  margin-inline: -14px;
+  padding-inline: 14px;
+}
+
+.cfilters__sort {
+  grid-row: 3;
+}
+
+@media (min-width: 700px) {
+  .cfilters {
+    padding: 16px;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    align-items: center;
+  }
+
+  .cfilters__search,
+  .cfilters__sort {
+    grid-row: 1;
+  }
+
+  .cfilters__state {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}

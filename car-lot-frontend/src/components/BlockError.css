@@ -1,0 +1,17 @@
+.block-error {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--danger);
+}
+
+.block-error svg {
+  flex: none;
+}
+
+.block-error p {
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: 600;
+}

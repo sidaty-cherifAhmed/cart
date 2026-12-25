@@ -1,0 +1,137 @@
+.gallery__main {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #e8e8e8;
+  border-radius: var(--radius-lg);
+  outline: none;
+}
+
+.gallery__main:focus-visible {
+  box-shadow: 0 0 0 4px var(--accent-ring);
+}
+
+.gallery__main img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.gallery__empty {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: #b5b5b5;
+}
+
+.gallery__empty p {
+  font-weight: 600;
+}
+
+.gallery__arrow {
+  position: absolute;
+  top: 50%;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.92);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 4px 14px rgba(14, 14, 16, 0.22);
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.gallery__arrow:hover {
+  background: #fff;
+}
+
+.gallery__arrow:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.gallery__arrow:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--accent-ring);
+}
+
+.gallery__arrow--prev {
+  inset-inline-start: 12px;
+}
+
+.gallery__arrow--next {
+  inset-inline-end: 12px;
+}
+
+.gallery__counter {
+  position: absolute;
+  inset-inline-end: 12px;
+  bottom: 12px;
+  padding: 4px 11px;
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  background: rgba(14, 14, 16, 0.62);
+  backdrop-filter: blur(6px);
+  border-radius: 999px;
+}
+
+/* Thumbnails scroll sideways when there are many (swipe on phones) */
+.gallery__thumbs {
+  margin-top: 8px;
+  padding: 6px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gallery__thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery__thumbs button {
+  flex: 0 0 84px;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  overflow: hidden;
+  background: #e8e8e8;
+  border: 0;
+  border-radius: 10px;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.15s, box-shadow 0.15s;
+}
+
+.gallery__thumbs button:hover {
+  opacity: 1;
+}
+
+.gallery__thumbs button.is-active {
+  opacity: 1;
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent);
+}
+
+.gallery__thumbs button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent);
+}
+
+.gallery__thumbs img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery__arrow,
+  .gallery__thumbs button {
+    transition: none;
+  }
+}
